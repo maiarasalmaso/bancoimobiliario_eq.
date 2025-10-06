@@ -1,0 +1,38 @@
+<template>
+  <section class="electric-cmp" :title="t('Electric Company')">
+    <div>
+      <p>{{ t('Electric Company') }}</p>
+      <font-awesome-icon class="electric-logo" icon="bolt-lightning" />
+    </div>
+    <p>{{ tile.price }}$</p>
+
+    <div v-if="tile.players.length" class="players">
+      <div class="player" v-for="player in tile.players" :key="player">
+        <font-awesome-icon
+          :style="{ color: player.colorToken }"
+          class="token-player"
+          icon="chess-pawn"
+        />
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+import { utilService } from '../../services/util.service'
+export default {
+  props: {
+    tile: Object,
+  },
+  name: 'electric-cmp',
+  data() {
+    return {}
+  },
+  created() {},
+  methods: {
+    t: utilService.t,
+  },
+}
+</script>
+
+<style></style>
